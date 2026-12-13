@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeFix Cost Calculator</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand">HomeFix <span>USA</span></div>
+  <h1>Repair Cost Calculator</h1>
+  <p class="sub">2026 US price ranges from our cost guides. Pick a job, enter the size, get an instant estimate.</p>
+</header>
+
+<label for="job">Job</label>
+<select id="job">
+  <option value="painting">Interior painting</option>
+  <option value="laminate">Laminate flooring</option>
+  <option value="windows">Window replacement</option>
+  <option value="roof">Roof replacement (asphalt shingle)</option>
+  <option value="countertop">Countertop replacement</option>
+</select>
+
+<label for="qty" id="qtyLabel">Area to paint (sq ft)</label>
+<input id="qty" type="number" min="1" step="1" value="400">
+
+<button id="calc" type="button">Estimate cost</button>
+
+<div class="slip" id="slip" hidden>
+  <div class="slip-head">Estimate slip</div>
+  <div class="slip-job" id="slipJob"></div>
+  <div class="slip-range" id="slipRange"></div>
+  <div class="slip-note" id="slipNote"></div>
+  <a class="slip-link" id="slipLink" href="#" target="_blank" rel="noopener">Read the full cost guide</a>
+  <div class="stamp">Estimate - not a quote</div>
+</div>
+
+<footer>
+  Ranges are typical US installed prices from HomeFix USA guides (2026).
+  <a href="https://us-home-fix.blogspot.com/" target="_blank" rel="noopener">us-home-fix.blogspot.com</a>
+</footer>
+
+<script src="popup.js"></script>
+</body>
+</html>
