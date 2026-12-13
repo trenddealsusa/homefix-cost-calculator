@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeFix Cost Calculator - US Home Repair Estimates</title>
+<meta name="description" content="Free calculator for US home repair costs: painting, laminate flooring, window replacement, roof replacement and countertops. 2026 installed-price ranges.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 40px;
+    background: #F7F2E7; color: #26221C;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .brand { font-family: Georgia, serif; letter-spacing: 2px; text-transform: uppercase; color: #D9541E; font-weight: bold; font-size: 14px; }
+  .brand span { color: #26221C; }
+  h1 { font-family: Georgia, serif; font-weight: normal; font-size: 30px; margin: 6px 0 8px; }
+  .sub { color: #5A5344; margin: 0 0 20px; }
+  label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #5A5344; margin: 14px 0 5px; }
+  select, input { width: 100%; padding: 10px 12px; border: 1px solid #C9BFA5; border-radius: 3px; background: #FFFDF8; font-size: 16px; color: #26221C; }
+  button { width: 100%; margin-top: 18px; padding: 12px; border: none; border-radius: 3px; background: #D9541E; color: #FFF7EC; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button:hover { background: #C2471A; }
+  .slip { margin-top: 22px; padding: 16px 18px; background: #FFFDF8; border: 1px solid #C9BFA5; border-top: 2px dashed #C9BFA5; position: relative; }
+  .slip-head { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5A5344; }
+  .slip-job { font-family: Georgia, serif; font-size: 18px; margin-top: 4px; }
+  .slip-range { font-size: 30px; font-weight: bold; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+  .slip-note { color: #5A5344; font-size: 14px; }
+  .slip-link { display: inline-block; margin-top: 12px; color: #D9541E; font-weight: bold; text-decoration: none; border-bottom: 1px solid #D9541E; }
+  .stamp { position: absolute; right: 12px; bottom: 12px; transform: rotate(-6deg); border: 2px solid #B9A77F; color: #8A7A52; padding: 2px 7px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+  h2 { font-family: Georgia, serif; font-weight: normal; font-size: 21px; margin: 34px 0 8px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  a { color: #D9541E; }
+  footer { margin-top: 30px; font-size: 13px; color: #5A5344; border-top: 1px solid #C9BFA5; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">HomeFix <span>USA</span></div>
+  <h1>Home Repair Cost Calculator</h1>
+  <p class="sub">Planning a repair? Pick the job, enter the size, and get an instant estimate from published 2026 US installed-price ranges. Free, no sign-up.</p>
+
+  <label for="job">Job</label>
+  <select id="job">
+    <option value="painting">Interior painting</option>
+    <option value="laminate">Laminate flooring</option>
+    <option value="windows">Window replacement</option>
+    <option value="roof">Roof replacement (asphalt shingle)</option>
+    <option value="countertop">Countertop replacement</option>
+  </select>
+
+  <label for="qty" id="qtyLabel">Area to paint (sq ft)</label>
+  <input id="qty" type="number" min="1" step="1" value="400">
+
+  <button id="calc" type="button">Estimate cost</button>
+
+  <div class="slip" id="slip" hidden>
+    <div class="slip-head">Estimate slip</div>
+    <div class="slip-job" id="slipJob"></div>
+    <div class="slip-range" id="slipRange"></div>
+    <div class="slip-note" id="slipNote"></div>
+    <a class="slip-link" id="slipLink" href="#">Read the full cost guide</a>
+    <div class="stamp">Estimate - not a quote</div>
+  </div>
+
+  <h2>How the ranges work</h2>
+  <p>Every range on this page comes from a full cost guide on HomeFix USA, built from published US pricing sources. The guides break each job down by material, labor, region and job size, so you can see why your quote sits where it does.</p>
+  <ul>
+    <li><a href="https://us-home-fix.blogspot.com/2026/11/interior-house-painting-cost-in-us-what.html">Interior painting cost in the US</a> - $2-$6 per sq ft with a pro</li>
+    <li><a href="https://us-home-fix.blogspot.com/2026/11/laminate-flooring-installation-cost-in.html">Laminate flooring installation cost</a> - $3-$8 per sq ft installed</li>
+    <li><a href="https://us-home-fix.blogspot.com/2026/11/window-replacement-cost-in-us-what.html">Window replacement cost</a> - $300-$1,200 per window installed</li>
+    <li><a href="https://us-home-fix.blogspot.com/2026/11/roof-replacement-cost-in-us-what.html">Roof replacement cost</a> - $4-$7 per sq ft for asphalt shingle</li>
+    <li><a href="https://us-home-fix.blogspot.com/2026/11/countertop-replacement-cost-in-us.html">Countertop replacement cost</a> - $50-$150 per sq ft installed</li>
+  </ul>
+
+  <h2>Before you hire anyone</h2>
+  <ul>
+    <li>Get at least two written quotes for the same scope of work.</li>
+    <li>Ask what the price includes: materials, labor, disposal, permits.</li>
+    <li>Be careful with quotes far below the range. They usually grow later.</li>
+  </ul>
+
+  <footer>
+    Estimates only, not quotes. Prices vary by city, materials and job condition.<br>
+    More guides: <a href="https://us-home-fix.blogspot.com/">HomeFix USA</a> - US home repair cost guides.
+  </footer>
+</div>
+
+<script>
+const JOBS = {
+  painting: { name: "Interior painting", qtyLabel: "Area to paint (sq ft)", low: 2, high: 6, unit: "sq ft",
+    note: "Pros usually charge $2-$6 per square foot. A single room typically runs $400-$1,600 (average about $1,100); a full interior job is often $2,000-$6,000.",
+    guide: "https://us-home-fix.blogspot.com/2026/11/interior-house-painting-cost-in-us-what.html" },
+  laminate: { name: "Laminate flooring", qtyLabel: "Floor area (sq ft)", low: 3, high: 8, unit: "sq ft",
+    note: "Installed laminate typically costs $3-$8 per square foot including materials and labor. A 1,000 sq ft home usually lands between $3,000 and $8,000.",
+    guide: "https://us-home-fix.blogspot.com/2026/11/laminate-flooring-installation-cost-in.html" },
+  windows: { name: "Window replacement", qtyLabel: "Number of windows", low: 300, high: 1200, unit: "window",
+    note: "Installed windows typically cost $300-$1,200 each including the window and labor. Most standard windows fall between $400 and $800; large or custom units run $1,000-$1,200 or more.",
+    guide: "https://us-home-fix.blogspot.com/2026/11/window-replacement-cost-in-us-what.html" },
+  roof: { name: "Roof replacement (asphalt shingle)", qtyLabel: "Roof area (sq ft)", low: 4, high: 7, unit: "sq ft",
+    note: "Asphalt shingle roofs typically cost $4-$7 per square foot installed. A standard roof on a typical single-family home usually runs $8,000-$12,000; most full replacements land between $5,000 and $15,000.",
+    guide: "https://us-home-fix.blogspot.com/2026/11/roof-replacement-cost-in-us-what.html" },
+  countertop: { name: "Countertop replacement", qtyLabel: "Countertop area (sq ft)", low: 50, high: 150, unit: "sq ft",
+    note: "Installed countertops typically cost $50-$150 per square foot including the slab, cutting and installation. An average kitchen usually totals $2,000-$5,000.",
+    guide: "https://us-home-fix.blogspot.com/2026/11/countertop-replacement-cost-in-us.html" }
+};
+const jobSel = document.getElementById("job");
+const qtyInput = document.getElementById("qty");
+const qtyLabel = document.getElementById("qtyLabel");
+const slip = document.getElementById("slip");
+function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function syncLabel() { qtyLabel.textContent = JOBS[jobSel.value].qtyLabel; }
+function estimate() {
+  const job = JOBS[jobSel.value];
+  const qty = Math.max(1, Number(qtyInput.value) || 0);
+  document.getElementById("slipJob").textContent = job.name + " - " + qty.toLocaleString("en-US") + " " + job.unit;
+  document.getElementById("slipRange").textContent = money(qty * job.low) + " - " + money(qty * job.high);
+  document.getElementById("slipNote").textContent = job.note;
+  document.getElementById("slipLink").href = job.guide;
+  slip.hidden = false;
+}
+jobSel.addEventListener("change", syncLabel);
+document.getElementById("calc").addEventListener("click", estimate);
+qtyInput.addEventListener("keydown", (e) => { if (e.key === "Enter") estimate(); });
+syncLabel();
+</script>
+</body>
+</html>
