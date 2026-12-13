@@ -2,7 +2,7 @@
 
 A small, free calculator for common US home repair jobs. Enter the size of the job and get an instant estimate range based on published 2026 US installed-price ranges.
 
-**Live demo:** https://homefixusa.github.io/homefix-cost-calculator/ (GitHub Pages)
+**Live demo:** https://trenddealsusa.github.io/homefix-cost-calculator/ (GitHub Pages)
 
 ## What it estimates
 
